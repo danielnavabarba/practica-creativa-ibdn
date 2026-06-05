@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+
+{% block body %}
+<div class="container">
+  <h2>Latest Flight Delay Predictions</h2>
+
+  <p>
+    This page shows the latest predictions stored in Cassandra.
+  </p>
+
+  <table class="table table-striped table-bordered">
+    <thead>
+      <tr>
+        <th>UUID</th>
+        <th>Route</th>
+        <th>Carrier</th>
+        <th>Departure Delay</th>
+        <th>Distance</th>
+        <th>Prediction</th>
+        <th>Timestamp</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in predictions %}
+      <tr>
+        <td>{{ p.uuid }}</td>
+        <td>{{ p.route }}</td>
+        <td>{{ p.carrier }}</td>
+        <td>{{ p.dep_delay }}</td>
+        <td>{{ p.distance }}</td>
+        <td>{{ p.prediction }}</td>
+        <td>{{ p.timestamp }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

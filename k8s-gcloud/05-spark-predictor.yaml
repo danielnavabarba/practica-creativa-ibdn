@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spark-predictor
+  namespace: flight-delay
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: spark-predictor
+  template:
+    metadata:
+      labels:
+        app: spark-predictor
+    spec:
+      containers:
+      - name: spark-predictor
+        image: europe-southwest1-docker.pkg.dev/practicacreativa-498410/practica-creativa/spark:latest
+        imagePullPolicy: Always
+        env:
+        - name: KAFKA_BOOTSTRAP_SERVERS
+          value: kafka:9092
+        - name: CASSANDRA_HOST
+          value: cassandra
+        - name: PROJECT_HOME
+          value: /app

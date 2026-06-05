@@ -1,0 +1,17 @@
+.git
+spark
+hadoop
+elasticsearch
+kafka
+mongodb
+mongo-hadoop
+spark-warehouse
+tmp
+zeppelin
+elasticsearch-hadoop
+lib
+env/
+__pycache__/
+*.pyc
+# flight_prediction/target/
+flight_prediction/project/target/
